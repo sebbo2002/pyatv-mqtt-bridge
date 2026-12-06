@@ -1,3 +1,9 @@
+## [11.0.5](https://github.com/sebbo2002/pyatv-mqtt-bridge/compare/v11.0.4...v11.0.5) (2026-12-06)
+
+### Bug Fixes
+
+* **docker:** build on Python 3.13 to avoid pyatv CLI crash ([c19b939](https://github.com/sebbo2002/pyatv-mqtt-bridge/commit/c19b939256ef569403fafbf4816150c3b5c53b96)), closes [#630](https://github.com/sebbo2002/pyatv-mqtt-bridge/issues/630) [#629](https://github.com/sebbo2002/pyatv-mqtt-bridge/issues/629)
+
 ## [11.0.4](https://github.com/sebbo2002/pyatv-mqtt-bridge/compare/v11.0.3...v11.0.4) (2026-11-18)
 
 ## [11.0.3](https://github.com/sebbo2002/pyatv-mqtt-bridge/compare/v11.0.2...v11.0.3) (2026-10-29)

@@ -16,7 +16,7 @@ RUN npm run build && \
 # postlund/pyatv#2959). The upstream ghcr.io/postlund/pyatv image is based on
 # python:3.14-alpine, so run on a Python 3.13 base until a pyatv release
 # contains the fix. REVERT (see #630) once upstream is fixed.
-FROM python:3.13.18-alpine3.24
+FROM python:3.15.2-alpine3.24
 ARG NODE_ENV=production
 ENV NODE_ENV=$NODE_ENV
 WORKDIR "/app"

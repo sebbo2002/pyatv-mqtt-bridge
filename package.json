@@ -9,7 +9,7 @@
     },
     "dependencies": {
         "@sebbo2002/node-pyatv": "^10.0.2",
-        "mqtt": "^5.16.1"
+        "mqtt": "^5.17.0"
     },
     "description": "Bridge which allows you to control your Apple TV via MQTT",
     "devDependencies": {

@@ -5,5 +5,6 @@ export default defineConfig({
     entry: ['src/lib/index.ts', 'src/bin/cli.ts', 'src/bin/start.ts'],
     format: ['esm', 'cjs'],
     minify: true,
+    root: 'src',
     sourcemap: true,
 });

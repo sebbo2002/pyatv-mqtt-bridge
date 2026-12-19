@@ -21,8 +21,8 @@ mkdir -p ./docs/
 rm -rf ./docs/coverage/ ./docs/reference/ ./docs/tests/
 
 
-# TypeDoc in ./docs/referece
-npx typedoc
+# typeref in ./docs/reference
+npx typeref
 
 # Test Report in ./docs/tests
 npx mocha --reporter mochawesome

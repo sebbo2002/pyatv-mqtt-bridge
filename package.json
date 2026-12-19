@@ -36,7 +36,7 @@
         "source-map-support": "^0.5.21",
         "tsdown": "^0.21.9",
         "tsx": "^4.19.3",
-        "typedoc": "^0.28.3",
+        "typeref": "^0.2.0",
         "typescript": "^5.8.3",
         "typescript-eslint": "^8.31.0"
     },
@@ -44,8 +44,16 @@
         "node": "22 || >=24.0.0"
     },
     "exports": {
-        "import": "./dist/lib/index.mjs",
-        "require": "./dist/lib/index.cjs"
+        ".": {
+            "import": {
+                "types": "./dist/lib/index.d.mts",
+                "default": "./dist/lib/index.mjs"
+            },
+            "require": {
+                "types": "./dist/lib/index.d.cts",
+                "default": "./dist/lib/index.cjs"
+            }
+        }
     },
     "files": [
         "/dist"
@@ -71,5 +79,8 @@
         "prepare": "husky"
     },
     "type": "module",
+    "typeref": {
+        "out": "./docs/reference"
+    },
     "version": "1.0.0"
 }

@@ -3,6 +3,7 @@
     "compilerOptions": {
         "allowImportingTsExtensions": true,
         "declaration": true,
+        "declarationMap": true,
         "esModuleInterop": true,
         "lib": ["es2023"],
         "module": "node16",

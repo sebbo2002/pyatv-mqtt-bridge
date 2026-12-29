@@ -18,3 +18,10 @@ updates:
       include: scope
     schedule:
       interval: weekly
+    ignore:
+      # pyatv's CLI scripts crash on Python >= 3.14 ("There is no current event
+      # loop in thread 'MainThread'", postlund/pyatv#2959), see the matching
+      # comment in the Dockerfile. Drop this ignore together with that
+      # workaround once pyatv ships a fix.
+      - dependency-name: "python"
+        versions: [">= 3.14"]

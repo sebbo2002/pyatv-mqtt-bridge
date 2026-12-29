@@ -152,18 +152,20 @@ jobs:
         if: always()
         id: docker-build
         run: |
-          if [ "${{ env.PUSH_IMAGE }}" != "true" ]; then
-            echo "⏭️  Skipping push (Dependabot PR)"
-          elif ${{ steps.docker-build-1.outcome=='success' }}; then
+          # Evaluate the build outcomes even when the push is skipped (Dependabot
+          # PRs). The image is still built there, so a broken Dockerfile must fail
+          # this job instead of being masked as success.
+          if [ "${{ steps.docker-build-1.outcome }}" = "success" ]; then
              echo "🎉 Whoop whoop, that worked (first try)"
              echo "digest=${{ steps.docker-build-1.outputs.digest }}" >> $GITHUB_OUTPUT
-          elif ${{ steps.docker-build-2.outcome=='success' }}; then
+          elif [ "${{ steps.docker-build-2.outcome }}" = "success" ]; then
              echo "🎉 Whoop whoop, that worked (second try)"
              echo "digest=${{ steps.docker-build-2.outputs.digest }}" >> $GITHUB_OUTPUT
-          elif ${{ steps.docker-build-3.outcome=='success' }}; then
+          elif [ "${{ steps.docker-build-3.outcome }}" = "success" ]; then
              echo "🎉 Whoop whoop, that worked (third try)"
              echo "digest=${{ steps.docker-build-3.outputs.digest }}" >> $GITHUB_OUTPUT
           else
+             echo "❌ All docker build attempts failed (attempt 1: ${{ steps.docker-build-1.outcome }}, attempt 2: ${{ steps.docker-build-2.outcome }}, attempt 3: ${{ steps.docker-build-3.outcome }})"
              exit 1
           fi
       - name: 🔄 Push container to DockerHub

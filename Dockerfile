@@ -1,4 +1,4 @@
-FROM node:lts-alpine@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5 as build-container
+FROM node:lts-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33 as build-container
 
 WORKDIR "/app"
 
@@ -11,11 +11,14 @@ RUN npm run build && \
     rm -rf ./.github ./src ./test ./node_modules
 
 
-# TEMPORARY workaround for #629: pyatv's CLI scripts crash on Python 3.14
+# TEMPORARY workaround for #629: pyatv's CLI scripts crash on Python >= 3.14
 # ("There is no current event loop in thread 'MainThread'", see
-# postlund/pyatv#2959). The upstream ghcr.io/postlund/pyatv image is based on
-# python:3.14-alpine, so run on a Python 3.13 base until a pyatv release
-# contains the fix. REVERT (see #630) once upstream is fixed.
+# postlund/pyatv#2959). asyncio.get_event_loop() no longer creates an implicit
+# loop there, and pyatv 0.18.0 (latest) still relies on it. The upstream
+# ghcr.io/postlund/pyatv image runs on Python 3.14, so stay on a Python 3.13
+# Alpine base until a pyatv release contains the fix. The python base image is
+# therefore excluded from Dependabot updates in .github/dependabot.yml.
+# REVERT together with that ignore once upstream is fixed.
 FROM python:3.13.18-alpine3.24
 ARG NODE_ENV=production
 ENV NODE_ENV=$NODE_ENV
